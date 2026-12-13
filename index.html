@@ -42,6 +42,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:16px;text-align
 .ig svg{width:20px;height:20px}
 #lb{touch-action:none;position:fixed;inset:0;background:#000;--ink:#f2f2f2;--mute:#9a9a9a;display:none;flex-direction:column;z-index:10;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #lb.zoomed .view{cursor:grab}
+#lb.zoomed.dragging .view{cursor:grabbing}
 #lb.open{display:flex;animation:in .25s ease}
 @keyframes in{from{opacity:0}}
 @keyframes out{to{opacity:0}}
@@ -216,7 +217,7 @@ document.getElementById("next").onclick=function(){open(idx+1)};
 lb.addEventListener("click",function(e){if(e.target.classList.contains("stage"))close()});
 
 /* zoom + pan + swipe */
-var Z={s:1,x:0,y:0},MAXZ=5,ptrs={},g0=null,moved=false,lastTap={t:0,x:0,y:0},swipeOK=false,sx0=0,sy0=0;
+var Z={s:1,x:0,y:0},MAXZ=5,ptrs={},g0=null,moved=false,lastTap={t:0,x:0,y:0},swipeOK=false,sx0=0,sy0=0,lastPtrType="mouse";
 function applyZ(anim){
   view.style.transition=anim?"transform .22s ease":"none";
   view.style.transform=Z.s===1?"":"translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")";
@@ -242,7 +243,8 @@ lb.addEventListener("pointerdown",function(e){
   if(e.target.closest("button"))return;
   ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   var P=pts();
-  if(P.length===1){moved=false;swipeOK=e.pointerType!=="mouse";sx0=e.clientX;sy0=e.clientY;g0={pan:true,x:Z.x,y:Z.y,px:e.clientX,py:e.clientY}}
+  lastPtrType=e.pointerType;
+  if(P.length===1){if(e.pointerType!=="touch")lb.classList.add("dragging");moved=false;swipeOK=e.pointerType!=="mouse";sx0=e.clientX;sy0=e.clientY;g0={pan:true,x:Z.x,y:Z.y,px:e.clientX,py:e.clientY}}
   else if(P.length===2){
     swipeOK=false;moved=true;
     var m={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2},c=viewCtr();
@@ -266,6 +268,7 @@ function endPtr(e){
   if(!ptrs[e.pointerId])return;
   var wasSingle=Object.keys(ptrs).length===1;
   delete ptrs[e.pointerId];
+  lb.classList.remove("dragging");
   var P=pts();
   if(P.length===1){g0={pan:true,x:Z.x,y:Z.y,px:P[0].x,py:P[0].y};moved=true;swipeOK=false}
   else if(P.length===0){
@@ -283,7 +286,13 @@ function endPtr(e){
 }
 lb.addEventListener("pointerup",endPtr);
 lb.addEventListener("pointercancel",endPtr);
-view.addEventListener("dblclick",function(e){toggleZoom(e.clientX,e.clientY)});
+/* mouse/pen: one click zooms in where you clicked, drag to look around, click again to zoom back out.
+   A drag isn't counted as a click. Touch keeps double-tap (handled in endPtr) so swipes still work. */
+view.addEventListener("click",function(e){
+  if((e.pointerType||lastPtrType)==="touch")return;
+  if(moved){moved=false;return}
+  toggleZoom(e.clientX,e.clientY);
+});
 view.addEventListener("dragstart",function(e){e.preventDefault()});
 lb.addEventListener("wheel",function(e){
   if(!lb.classList.contains("open"))return;
