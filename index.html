@@ -78,22 +78,23 @@ landscapes:[
 {w:1600,h:1200,t:"photos/landscapes/03-t.jpg",l:"photos/landscapes/03.jpg"},
 {w:1289,h:1600,t:"photos/landscapes/04-t.jpg",l:"photos/landscapes/04.jpg"},
 {w:1289,h:1600,t:"photos/landscapes/05-t.jpg",l:"photos/landscapes/05.jpg"},
-{w:1600,h:1066,t:"photos/landscapes/06-t.jpg",l:"photos/landscapes/06.jpg"},
+{w:1600,h:1200,t:"photos/landscapes/06-t.jpg",l:"photos/landscapes/06.jpg"},
 {w:1600,h:1066,t:"photos/landscapes/07-t.jpg",l:"photos/landscapes/07.jpg"},
-{w:1600,h:666,t:"photos/landscapes/08-t.jpg",l:"photos/landscapes/08.jpg"},
-{w:1280,h:1600,t:"photos/landscapes/09-t.jpg",l:"photos/landscapes/09.jpg"},
-{w:1600,h:1066,t:"photos/landscapes/10-t.jpg",l:"photos/landscapes/10.jpg"},
+{w:1600,h:1066,t:"photos/landscapes/08-t.jpg",l:"photos/landscapes/08.jpg"},
+{w:1600,h:666,t:"photos/landscapes/09-t.jpg",l:"photos/landscapes/09.jpg"},
+{w:1280,h:1600,t:"photos/landscapes/10-t.jpg",l:"photos/landscapes/10.jpg"},
 {w:1600,h:1066,t:"photos/landscapes/11-t.jpg",l:"photos/landscapes/11.jpg"},
 {w:1600,h:1066,t:"photos/landscapes/12-t.jpg",l:"photos/landscapes/12.jpg"},
 {w:1600,h:1066,t:"photos/landscapes/13-t.jpg",l:"photos/landscapes/13.jpg"},
 {w:1600,h:1066,t:"photos/landscapes/14-t.jpg",l:"photos/landscapes/14.jpg"},
-{w:1600,h:1001,t:"photos/landscapes/15-t.jpg",l:"photos/landscapes/15.jpg"},
-{w:1600,h:1067,t:"photos/landscapes/16-t.jpg",l:"photos/landscapes/16.jpg"},
-{w:1067,h:1600,t:"photos/landscapes/17-t.jpg",l:"photos/landscapes/17.jpg"},
+{w:1600,h:1066,t:"photos/landscapes/15-t.jpg",l:"photos/landscapes/15.jpg"},
+{w:1600,h:1001,t:"photos/landscapes/16-t.jpg",l:"photos/landscapes/16.jpg"},
+{w:1600,h:1067,t:"photos/landscapes/17-t.jpg",l:"photos/landscapes/17.jpg"},
 {w:1067,h:1600,t:"photos/landscapes/18-t.jpg",l:"photos/landscapes/18.jpg"},
-{w:1600,h:1009,t:"photos/landscapes/19-t.jpg",l:"photos/landscapes/19.jpg"},
-{w:1600,h:1014,t:"photos/landscapes/20-t.jpg",l:"photos/landscapes/20.jpg"},
-{w:1280,h:1600,t:"photos/landscapes/21-t.jpg",l:"photos/landscapes/21.jpg"}
+{w:1067,h:1600,t:"photos/landscapes/19-t.jpg",l:"photos/landscapes/19.jpg"},
+{w:1600,h:1009,t:"photos/landscapes/20-t.jpg",l:"photos/landscapes/20.jpg"},
+{w:1600,h:1014,t:"photos/landscapes/21-t.jpg",l:"photos/landscapes/21.jpg"},
+{w:1280,h:1600,t:"photos/landscapes/22-t.jpg",l:"photos/landscapes/22.jpg"}
 ],
 portraits:[
 {w:1066,h:1600,t:"photos/portraits/01-t.jpg",l:"photos/portraits/01.jpg"},
@@ -137,7 +138,7 @@ function show(t){
   main.innerHTML='<p class="intro">Click an image to enlarge.</p><div class="rows" id="rows"></div>';
   layout();
 }
-var BREAKS={portraits:[9,18],landscapes:[15]};
+var BREAKS={portraits:[9,18],landscapes:[16]};
 function layout(){
   var box=document.getElementById("rows");if(!box||!DATA[cur])return;
   var L=DATA[cur],W=box.clientWidth,ph=W<600,g=ph?6:14,mx=ph?2:3;
